@@ -1,0 +1,144 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Dagger: marked image and tool constants in module Go files, engineVersion and module/toolchain pins in dagger.json, and one automerging renovate/dagger PR",
+  "ignorePaths": [
+    "**/node_modules/**",
+    "**/bower_components/**",
+    "**/vendor/**",
+    "**/examples/**",
+    "**/__tests__/**",
+    "**/__fixtures__/**",
+    "**/internal/dagger/**",
+    "**/internal/querybuilder/**",
+    "**/internal/telemetry/**",
+    "**/dagger.gen.go"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Go constants in Dagger modules after a `// renovate: datasource=... depName=...` marker (an image as tag@digest, or a plain version)",
+      "managerFilePatterns": [
+        "/(^|/)\\.?dagger/.+\\.go$/"
+      ],
+      "matchStrings": [
+        "//\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)(?:\\s+packageName=(?<packageName>\\S+))?(?:\\s+versioning=(?<versioning>\\S+))?(?:\\s+extractVersion=(?<extractVersion>\\S+))?[ \\t]*\\r?\\n\\s*\\w+(?:\\s+\\w+)?\\s*:?=\\s*\"(?:[^\"@]*:)?(?<currentValue>[^\"@:]+)(?:@(?<currentDigest>sha256:[a-f0-9]{64}))?\""
+      ]
+    },
+    {
+      "customType": "regex",
+      "description": "engineVersion in dagger.json, with the same package as the Dagger CLI that the github-actions manager reads from dagger/dagger-for-github",
+      "managerFilePatterns": [
+        "/(^|/)dagger\\.json$/"
+      ],
+      "matchStrings": [
+        "\"engineVersion\":\\s*\"(?<currentValue>v[^\"]+)\""
+      ],
+      "depNameTemplate": "dagger",
+      "packageNameTemplate": "dagger/dagger",
+      "datasourceTemplate": "github-releases",
+      "depTypeTemplate": "engineVersion"
+    },
+    {
+      "customType": "regex",
+      "description": "Remote `dependencies` and `toolchains` in dagger.json: `\"source\": \"host/owner/repo[/path]@tag\"` and the commit `\"pin\"` that Dagger writes after it",
+      "managerFilePatterns": [
+        "/(^|/)dagger\\.json$/"
+      ],
+      "matchStrings": [
+        "\"source\":\\s*\"(?<depName>(?<packageName>[a-z0-9.-]+\\.[a-z]+/[^/\"@]+/[^/\"@]+)(?:/[^\"@]+)?)@(?<currentValue>[^\"]+)\"(?:\\s*,\\s*\"pin\":\\s*\"(?<currentDigest>[a-f0-9]{40})\")?"
+      ],
+      "packageNameTemplate": "https://{{{packageName}}}",
+      "datasourceTemplate": "git-tags",
+      "versioningTemplate": "semver",
+      "depTypeTemplate": "daggerModule"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Dagger PR: engine (engineVersion) and CLI (dagger-for-github version) move together, apart from the weekly group, because 0.x engine bumps count as minor but can break",
+      "matchPackageNames": [
+        "dagger/dagger"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "pinDigest",
+        "digest"
+      ],
+      "groupName": "dagger",
+      "groupSlug": "dagger",
+      "automerge": true
+    },
+    {
+      "description": "Dagger PR: remote modules and toolchains (such as app-base) often need the engine they were released with",
+      "matchDepTypes": [
+        "daggerModule"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "pinDigest",
+        "digest"
+      ],
+      "groupName": "dagger",
+      "groupSlug": "dagger",
+      "automerge": true
+    },
+    {
+      "description": "Dagger module go.mod: the generated code (internal/dagger, dagger.gen.go) is gitignored, so `go get -t ./...` fails and `go mod tidy` drops requirements. Point go get at a path with no packages; Dagger tidies at module load.",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchFileNames": [
+        "**/.dagger/go.mod",
+        "**/dagger/go.mod",
+        "**/.dagger/tests/go.mod",
+        "**/dagger/tests/go.mod"
+      ],
+      "goGetDirs": [
+        "./internal/..."
+      ],
+      "postUpdateOptions": []
+    },
+    {
+      "description": "Dagger module go.mod: the replace lines pin versions that Dagger's codegen needs; `dagger develop` owns them",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchFileNames": [
+        "**/.dagger/go.mod",
+        "**/dagger/go.mod",
+        "**/.dagger/tests/go.mod",
+        "**/dagger/tests/go.mod"
+      ],
+      "matchDepTypes": [
+        "replace"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Dagger PR: Dagger module go.mod requirements",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchFileNames": [
+        "**/.dagger/go.mod",
+        "**/dagger/go.mod",
+        "**/.dagger/tests/go.mod",
+        "**/dagger/tests/go.mod"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "pinDigest",
+        "digest"
+      ],
+      "groupName": "dagger",
+      "groupSlug": "dagger",
+      "automerge": true
+    }
+  ]
+}
