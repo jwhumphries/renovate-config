@@ -1,0 +1,23 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Go and golangci-lint version bumps share one automerging PR: golangci-lint bundles the Go that type-checks the code, so neither may move alone",
+  "packageRules": [
+    {
+      "description": "Go (image, go.mod toolchain) and golangci-lint (image, action, go tool) versions move together, apart from the weekly group so a Go release that the linter cannot read yet blocks only this PR",
+      "matchPackageNames": [
+        "golang",
+        "go",
+        "golangci/golangci-lint",
+        "github.com/golangci/golangci-lint",
+        "github.com/golangci/golangci-lint/v2"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "go toolchain",
+      "groupSlug": "go-toolchain",
+      "automerge": true
+    }
+  ]
+}
