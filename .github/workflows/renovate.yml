@@ -1,0 +1,31 @@
+name: renovate
+
+on:
+  schedule:
+    # Monday 05:15 UTC is 00:15 EST / 01:15 EDT, inside grouped.json's window.
+    - cron: "15 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: renovate
+  cancel-in-progress: false
+
+jobs:
+  renovate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: renovatebot/github-action@cd01a7e29b5091242878d716318b19d554f7ee30 # v48.0.3
+        env:
+          # Add a repo here in the same change that deletes its own renovate workflow.
+          RENOVATE_REPOSITORIES: >-
+            jwhumphries/app-base,
+            jwhumphries/renovate-config
+          RENOVATE_REQUIRE_CONFIG: required
+          RENOVATE_ONBOARDING: "false"
+          LOG_LEVEL: info
+        with:
+          token: ${{ secrets.RENOVATE_TOKEN }}
