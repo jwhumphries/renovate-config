@@ -51,6 +51,13 @@
       "assignees": [
         "jwhumphries"
       ]
+    },
+    {
+      "description": "Hold TypeScript below 7 until typescript-eslint supports it; remove this rule then",
+      "matchPackageNames": [
+        "typescript"
+      ],
+      "allowedVersions": "<7"
     }
   ]
 }
