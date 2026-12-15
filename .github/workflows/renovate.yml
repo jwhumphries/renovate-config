@@ -24,6 +24,7 @@ jobs:
           RENOVATE_REPOSITORIES: >-
             jwhumphries/app-base,
             jwhumphries/BandWidth,
+            jwhumphries/ReadWillBe,
             jwhumphries/renovate-config
           RENOVATE_REQUIRE_CONFIG: required
           RENOVATE_ONBOARDING: "false"
