@@ -23,6 +23,7 @@ jobs:
           # Add a repo here in the same change that deletes its own renovate workflow.
           RENOVATE_REPOSITORIES: >-
             jwhumphries/app-base,
+            jwhumphries/BandWidth,
             jwhumphries/renovate-config
           RENOVATE_REQUIRE_CONFIG: required
           RENOVATE_ONBOARDING: "false"
