@@ -53,6 +53,16 @@
       ]
     },
     {
+      "description": "app-base charts: the release workflow stamps image.digest in chart/values.yaml, so the helm-values manager must not pin it to the digest of :latest",
+      "matchManagers": [
+        "helm-values"
+      ],
+      "matchFileNames": [
+        "**/chart/values.yaml"
+      ],
+      "enabled": false
+    },
+    {
       "description": "Hold TypeScript below 7 until typescript-eslint supports it; remove this rule then",
       "matchPackageNames": [
         "typescript"
