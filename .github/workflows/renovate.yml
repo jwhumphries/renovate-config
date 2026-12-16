@@ -25,7 +25,8 @@ jobs:
             jwhumphries/app-base,
             jwhumphries/BandWidth,
             jwhumphries/ReadWillBe,
-            jwhumphries/renovate-config
+            jwhumphries/renovate-config,
+            jwhumphries/therefore
           RENOVATE_REQUIRE_CONFIG: required
           RENOVATE_ONBOARDING: "false"
           LOG_LEVEL: info
