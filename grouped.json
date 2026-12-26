@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Weekly (Monday before 6am US Eastern): one automerging PR for every non-major update, majors one PR each and assigned, lock file maintenance on the first Monday of the month",
+  "description": "Weekly (any time Monday US Eastern, because GitHub starts scheduled runs hours late): one automerging PR for every non-major update, majors one PR each and assigned, lock file maintenance on the first Monday of the month",
   "extends": [
     "config:best-practices",
     "customManagers:dockerfileVersions",
@@ -12,7 +12,7 @@
   ],
   "timezone": "America/New_York",
   "schedule": [
-    "* 0-5 * * 1"
+    "* * * * 1"
   ],
   "automergeSchedule": [
     "at any time"
@@ -24,7 +24,7 @@
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": [
-      "* 0-5 1-7 * 1"
+      "* * 1-7 * 1"
     ],
     "automerge": true
   },

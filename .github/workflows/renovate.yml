@@ -2,7 +2,8 @@ name: renovate
 
 on:
   schedule:
-    # Monday 05:15 UTC is 00:15 EST / 01:15 EDT, inside grouped.json's window.
+    # Monday 05:15 UTC is 00:15 EST / 01:15 EDT. GitHub has started runs up to 22 hours
+    # late, so keep this early in grouped.json's Monday (US Eastern) window.
     - cron: "15 5 * * 1"
   workflow_dispatch:
 
