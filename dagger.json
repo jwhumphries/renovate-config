@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Dagger: marked image and tool constants in module Go files, engineVersion and module/toolchain pins in dagger.json, and one automerging renovate/dagger PR",
+  "description": "Dagger: marked image and tool constants in module Go files, engineVersion and module pins in dagger.json, dagger-module.toml and dagger.toml, and one automerging renovate/dagger PR",
   "ignorePaths": [
     "**/node_modules/**",
     "**/bower_components/**",
@@ -37,6 +37,34 @@
       "packageNameTemplate": "dagger/dagger",
       "datasourceTemplate": "github-releases",
       "depTypeTemplate": "engineVersion"
+    },
+    {
+      "customType": "regex",
+      "description": "engineVersion in dagger-module.toml, the Dagger 1.0 module manifest",
+      "managerFilePatterns": [
+        "/(^|/)dagger-module\\.toml$/"
+      ],
+      "matchStrings": [
+        "(^|\\n)engineVersion\\s*=\\s*\"(?<currentValue>v[^\"]+)\""
+      ],
+      "depNameTemplate": "dagger",
+      "packageNameTemplate": "dagger/dagger",
+      "datasourceTemplate": "github-releases",
+      "depTypeTemplate": "engineVersion"
+    },
+    {
+      "customType": "regex",
+      "description": "Remote modules in dagger.toml: `source = \"host/owner/repo[/path]@<commit>\" # tag`. Dagger ignores a `pin` key there, so the commit is in the source",
+      "managerFilePatterns": [
+        "/(^|/)dagger\\.toml$/"
+      ],
+      "matchStrings": [
+        "source\\s*=\\s*\"(?<depName>(?<packageName>[a-z0-9.-]+\\.[a-z]+/[^/\"@]+/[^/\"@]+)(?:/[^\"@]+)?)@(?<currentDigest>[a-f0-9]{40})\"[ \\t]*#[ \\t]*(?<currentValue>v\\S+)"
+      ],
+      "packageNameTemplate": "https://{{{packageName}}}",
+      "datasourceTemplate": "git-tags",
+      "versioningTemplate": "semver",
+      "depTypeTemplate": "daggerModule"
     },
     {
       "customType": "regex",
